@@ -29,6 +29,7 @@ class MainActivity : AppCompatActivity() {
         val btnNextActivity = findViewById<Button>(R.id.btnNextActivity)
         val btnProfile = findViewById<Button>(R.id.btnProfile)
         val btnProducts = findViewById<Button>(R.id.btnProducts)
+        val btnLifeCycle = findViewById<Button>(R.id.btnLifeCycle)
 
         val getResult = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
@@ -68,6 +69,13 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, ProductsActivity::class.java)
             getResult.launch(intent)
         }
+
+        btnLifeCycle.setOnClickListener {
+            val intent = Intent(this, LifeCycleActivity::class.java)
+            getResult.launch(intent)
+        }
+
+        
 
     }
 }
