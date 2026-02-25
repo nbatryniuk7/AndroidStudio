@@ -30,6 +30,7 @@ class MainActivity : AppCompatActivity() {
         val btnProfile = findViewById<Button>(R.id.btnProfile)
         val btnProducts = findViewById<Button>(R.id.btnProducts)
         val btnLifeCycle = findViewById<Button>(R.id.btnLifeCycle)
+        val btnColorGame = findViewById<Button>(R.id.btnColorGame)
 
         val getResult = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
@@ -72,6 +73,11 @@ class MainActivity : AppCompatActivity() {
 
         btnLifeCycle.setOnClickListener {
             val intent = Intent(this, LifeCycleActivity::class.java)
+            getResult.launch(intent)
+        }
+
+        btnColorGame.setOnClickListener {
+            val intent = Intent(this, ColorGameActivity::class.java)
             getResult.launch(intent)
         }
 

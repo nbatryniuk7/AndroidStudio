@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GridLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main_grid"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:columnCount="3"
+    android:rowCount="5">
+
+    <Button android:id="@+id/btn1" style="@style/FullScreenButton" />
+    <Button android:id="@+id/btn2" style="@style/FullScreenButton" />
+    <Button android:id="@+id/btn3" style="@style/FullScreenButton" />
+
+    <Button android:id="@+id/btn4" style="@style/FullScreenButton" />
+    <Button android:id="@+id/btn5" style="@style/FullScreenButton" />
+    <Button android:id="@+id/btn6" style="@style/FullScreenButton" />
+
+    <Button android:id="@+id/btn7" style="@style/FullScreenButton" />
+    <Button android:id="@+id/btn8" style="@style/FullScreenButton" />
+    <Button android:id="@+id/btn9" style="@style/FullScreenButton" />
+
+    <Button android:id="@+id/btn10" style="@style/FullScreenButton" />
+    <Button android:id="@+id/btn11" style="@style/FullScreenButton" />
+    <Button android:id="@+id/btn12" style="@style/FullScreenButton" />
+
+    <Button android:id="@+id/btn13" style="@style/FullScreenButton" />
+    <Button android:id="@+id/btn14" style="@style/FullScreenButton" />
+    <Button android:id="@+id/btn15" style="@style/FullScreenButton" />
+
+</GridLayout>
