@@ -2,6 +2,7 @@ package com.pr.firstproject
 
 import android.os.Bundle
 import android.widget.Button
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import kotlin.random.Random
@@ -9,10 +10,12 @@ import kotlin.random.Random
 class ColorGameActivity : AppCompatActivity() {
     private lateinit var buttons: Array<Button>
     private var level = 1
+    private lateinit var tvLevel: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_color_game)
+        tvLevel = findViewById(R.id.tvLevel)
 
         buttons = arrayOf(
             findViewById(R.id.btn1), findViewById(R.id.btn2), findViewById(R.id.btn3),
@@ -26,6 +29,7 @@ class ColorGameActivity : AppCompatActivity() {
     }
 
     private fun startGame() {
+        tvLevel.text = "Рівень $level"
         for (button in buttons) {
             val color = randomColor()
             button.setBackgroundColor(color)
@@ -65,9 +69,26 @@ class ColorGameActivity : AppCompatActivity() {
         return true
     }
 
+    private fun checkLevel2(): Boolean {
+        val yellow = getColor(R.color.yellow)
+        val red = getColor(R.color.red)
+        val green = getColor(R.color.green)
+
+        for (i in buttons.indices) {
+            val column = i % 3
+            val color = buttons[i].tag as Int
+
+            if (column == 0 && color != yellow) return false
+            if (column == 1 && color != red) return false
+            if (column == 2 && color != green) return false
+        }
+        return true
+    }
+
     private fun checkWin() {
         val win = when (level) {
             1 -> checkLevel1()
+            2 -> checkLevel2()
             else -> false}
 
         if (win) {
