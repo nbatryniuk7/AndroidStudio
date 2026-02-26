@@ -8,6 +8,7 @@ import kotlin.random.Random
 
 class ColorGameActivity : AppCompatActivity() {
     private lateinit var buttons: Array<Button>
+    private var level = 1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,23 +55,41 @@ class ColorGameActivity : AppCompatActivity() {
         button.tag = newColor // оновлюємо колір
     }
 
-    private fun checkWin() {
-        val firstColor = buttons[0].tag as? Int ?: return
+    private fun checkLevel1(): Boolean {
+        val firstColor = buttons[0].tag as Int
 
         for (button in buttons) {
-            val color = button.tag as? Int ?: return
-            if (color != firstColor) {
-                return
-            }
+            if (button.tag as Int != firstColor)
+                return false
         }
+        return true
+    }
 
-        AlertDialog.Builder(this)
-            .setTitle("Перемога!")
-            .setMessage("Усі квадрати одного кольору.\nПочати знову?")
-            .setPositiveButton("Restart") { _, _ ->
-                startGame()
-            }
-            .setCancelable(false)
-            .show()
+    private fun checkWin() {
+        val win = when (level) {
+            1 -> checkLevel1()
+            else -> false}
+
+        if (win) {
+
+            AlertDialog.Builder(this)
+                .setTitle("Рівень $level пройдено!")
+
+                .setPositiveButton("Наступний рівень") { _, _ ->
+                    if (level < 4) {
+                        level++
+                        startGame()
+                    }
+                }
+                .setNeutralButton("Почати спочатку") { _, _ ->
+                    level = 1
+                    startGame()
+                }
+                .setNegativeButton("Вийти") { _, _ ->
+                    finish()
+                }
+                .setCancelable(false)
+                .show()
+        }
     }
 }
