@@ -110,11 +110,35 @@ class ColorGameActivity : AppCompatActivity() {
         return true
     }
 
+    private fun checkLevel4(): Boolean {
+        for (i in 0 until buttons.size) {
+            val currentColor = buttons[i].tag as Int
+
+            // перевірка правої кнопки
+            if ((i + 1) % 3 != 0) {   // якщо це не кінець рядка
+                val rightColor = buttons[i + 1].tag as Int
+                if (currentColor == rightColor) {
+                    return false
+                }
+            }
+
+            // перевірка нижньої кнопки
+            if (i + 3 < buttons.size) {
+                val bottomColor = buttons[i + 3].tag as Int
+                if (currentColor == bottomColor) {
+                    return false
+                }
+            }
+        }
+        return true
+    }
+
     private fun checkWin() {
         val win = when (level) {
             1 -> checkLevel1()
             2 -> checkLevel2()
             3 -> checkLevel3()
+            4 -> checkLevel4()
             else -> false}
 
         if (win) {
