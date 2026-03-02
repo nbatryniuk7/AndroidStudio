@@ -85,10 +85,36 @@ class ColorGameActivity : AppCompatActivity() {
         return true
     }
 
+    private fun checkLevel3(): Boolean {
+        val red = getColor(R.color.red)
+        var index = 0
+
+        // 5 рядків
+        for (row in 0 until 5) {
+            var redCount = 0
+
+            // у кожному рядку 3 кнопки
+            for (col in 0 until 3) {
+                val color = buttons[index].tag as Int
+                if (color == red) {
+                    redCount++
+                }
+                index++
+            }
+
+            // якщо не 1 червона, рівень не пройдено
+            if (redCount != 1) {
+                return false
+            }
+        }
+        return true
+    }
+
     private fun checkWin() {
         val win = when (level) {
             1 -> checkLevel1()
             2 -> checkLevel2()
+            3 -> checkLevel3()
             else -> false}
 
         if (win) {
