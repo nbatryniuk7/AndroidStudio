@@ -70,18 +70,31 @@ class ColorGameActivity : AppCompatActivity() {
     }
 
     private fun checkLevel2(): Boolean {
-        val yellow = getColor(R.color.yellow)
-        val red = getColor(R.color.red)
-        val green = getColor(R.color.green)
 
-        for (i in buttons.indices) {
-            val column = i % 3
-            val color = buttons[i].tag as Int
+        val col1Color = buttons[0].tag as Int
+        val col2Color = buttons[1].tag as Int
+        val col3Color = buttons[2].tag as Int
 
-            if (column == 0 && color != yellow) return false
-            if (column == 1 && color != red) return false
-            if (column == 2 && color != green) return false
+        // 1 стовпчик
+        for (i in 0 until buttons.size step 3) {
+            if (buttons[i].tag != col1Color) return false
         }
+
+        // 2 стовпчик
+        for (i in 1 until buttons.size step 3) {
+            if (buttons[i].tag != col2Color) return false
+        }
+
+        // 3 стовпчик
+        for (i in 2 until buttons.size step 3) {
+            if (buttons[i].tag != col3Color) return false
+        }
+
+        // кольори стовпців мають бути різні
+        if (col1Color == col2Color || col1Color == col3Color || col2Color == col3Color) {
+            return false
+        }
+
         return true
     }
 
@@ -89,11 +102,11 @@ class ColorGameActivity : AppCompatActivity() {
         val red = getColor(R.color.red)
         var index = 0
 
-        // 5 рядків
+        // прохід по рядках
         for (row in 0 until 5) {
             var redCount = 0
 
-            // у кожному рядку 3 кнопки
+            // прохід по стовпчиках
             for (col in 0 until 3) {
                 val color = buttons[index].tag as Int
                 if (color == red) {
@@ -102,7 +115,7 @@ class ColorGameActivity : AppCompatActivity() {
                 index++
             }
 
-            // якщо не 1 червона, рівень не пройдено
+            // перевірка чи кнопка червоного кольору одна
             if (redCount != 1) {
                 return false
             }
@@ -111,24 +124,25 @@ class ColorGameActivity : AppCompatActivity() {
     }
 
     private fun checkLevel4(): Boolean {
-        for (i in 0 until buttons.size) {
-            val currentColor = buttons[i].tag as Int
 
-            // перевірка правої кнопки
-            if ((i + 1) % 3 != 0) {   // якщо це не кінець рядка
-                val rightColor = buttons[i + 1].tag as Int
-                if (currentColor == rightColor) {
-                    return false
-                }
-            }
+        // перевірка рядків
+        for (i in 0 until buttons.size step 3) {
+            val color1 = buttons[i].tag as Int
+            val color2 = buttons[i+1].tag as Int
+            val color3 = buttons[i+2].tag as Int
 
-            // перевірка нижньої кнопки
-            if (i + 3 < buttons.size) {
-                val bottomColor = buttons[i + 3].tag as Int
-                if (currentColor == bottomColor) {
-                    return false
-                }
-            }
+            if (color1 == color2) return false
+            if (color2 == color3) return false
+        }
+
+        // перевірка стовпців
+        for (i in 0 until 3) {
+            val color1 = buttons[i].tag as Int
+            val color2 = buttons[i+3].tag as Int
+            val color3 = buttons[i+6].tag as Int
+
+            if (color1 == color2) return false
+            if (color2 == color3) return false
         }
         return true
     }
